@@ -1,56 +1,56 @@
-# Skin Cancer Classification with CNN & PSO (HAM10000)
+# CNN ve PSO ile Cilt Kanseri Sınıflandırma (HAM10000)
 
-Multi-class skin lesion classification on the **HAM10000** dataset (`hmnist_28_28_RGB.csv.zip` & `HAM10000_metadata.csv`) comparing a **Baseline CNN** against a **Particle Swarm Optimization (PSO) tuned CNN**.
+Bu proje, **HAM10000** dermoskopik görüntü veri seti (`hmnist_28_28_RGB.csv.zip` ve `HAM10000_metadata.csv`) üzerinde 7 farklı cilt lezyonu sınıfını sınıflandırmak için **Temel (Baseline) CNN** modeli ile **Parçacık Sürü Optimizasyonu (PSO) ile optimize edilmiş CNN (PSO-CNN)** modelini karşılaştırmaktadır.
 
-## Overview
+## Genel Bakış
 
-Skin cancer is one of the most common malignancies worldwide, and early automated screening from dermoscopic images can assist clinical decision-making. This repository classifies 7 diagnostic categories from the HAM10000 dataset:
+Cilt kanseri dünya genelinde en yaygın görülen kanser türlerinden biridir ve dermoskopik görüntüler üzerinden erken otomatik tarama, klinik karar süreçlerine destek sağlayabilir. Bu repoda HAM10000 veri setindeki 7 tanı kategorisi sınıflandırılmaktadır:
 
-| Label | Code | Description |
+| Etiket | Kod | Açıklama |
 | :---: | :--- | :--- |
-| 0 | `akiec` | Actinic keratoses and intraepithelial carcinoma |
-| 1 | `bcc` | Basal cell carcinoma |
-| 2 | `bkl` | Benign keratosis-like lesions |
-| 3 | `df` | Dermatofibroma |
-| 4 | `nv` | Melanocytic nevi |
-| 5 | `vasc` | Vascular lesions |
-| 6 | `mel` | Melanoma |
+| 0 | `akiec` | Aktinik keratoz ve intraepitelyal karsinom |
+| 1 | `bcc` | Bazal hücreli karsinom |
+| 2 | `bkl` | İyi huylu keratoz benzeri lezyonlar |
+| 3 | `df` | Dermatofibrom |
+| 4 | `nv` | Melanositik nevüs |
+| 5 | `vasc` | Vasküler lezyonlar |
+| 6 | `mel` | Melanom |
 
-## Key Pipeline Highlights
+## Öne Çıkan Adımlar
 
-- **Exploratory Data Analysis (EDA):** Class distribution, patient gender, age histogram, and lesion localization breakdown.
-- **Leakage-Free Preprocessing:** Stratified `train / validation / test` split is performed *before* `RandomOverSampler` and Z-score normalization (`train_mean`, `train_std` computed strictly from `X_train`).
-- **Baseline CNN:** 4-layer Conv2D + BatchNormalization + MaxPooling + Dropout architecture trained with `ModelCheckpoint` (`val_accuracy`) and `EarlyStopping`.
-- **PSO Hyperparameter Optimization (`PySwarms`):** Searches optimal `(learning_rate, batch_size)` on the validation set (`X_val, y_val`) without touching `X_test`.
-- **Evaluation:** Training/validation curves, Confusion Matrix, Accuracy, Macro F1-score, and per-class Precision/Recall/F1 (`classification_report`).
+- **Keşifsel Veri Analizi (EDA):** Sınıf dağılımı, hasta cinsiyeti, yaş histogramı ve lezyon bölgesi kırılımları.
+- **Veri Sızıntısı Olmayan (Leakage-Free) Ön İşleme:** Stratified `train / validation / test` bölmesi, `RandomOverSampler` ve Z-score normalizasyonundan (`train_mean`, `train_std` yalnızca `X_train` üzerinden hesaplanır) *önce* uygulanır.
+- **Baseline CNN:** `ModelCheckpoint` (`val_accuracy`) ve `EarlyStopping` ile eğitilen 4 katmanlı `Conv2D + BatchNormalization + MaxPooling + Dropout` mimarisi.
+- **PSO Hiperparametre Optimizasyonu (`PySwarms`):** Test setine (`X_test`) dokunmadan doğrulama seti (`X_val, y_val`) üzerinde en iyi `(learning_rate, batch_size)` değerlerini arar.
+- **Değerlendirme:** Eğitim/doğrulama grafikleri, Confusion Matrix, Accuracy, Macro F1-score ve sınıf bazlı Precision/Recall/F1 (`classification_report`).
 
-## Results
+## Sonuçlar
 
-Evaluated on the held-out stratified test set (`n = 2,003` samples):
+Ayrılmış stratified test seti (`n = 2.003` örnek) üzerinde elde edilen sonuçlar:
 
-| Model | Hyperparameters | Test Accuracy | Macro F1 |
+| Model | Hiperparametreler | Test Accuracy | Macro F1 |
 | :--- | :--- | :---: | :---: |
 | **Baseline CNN** | `lr=0.001`, `batch_size=128` | 0.7209 | 0.5136 |
-| **PSO-CNN** | `lr=0.000744`, `batch_size=123` (PSO best) | **0.7299** | **0.5761** |
+| **PSO-CNN** | `lr=0.000744`, `batch_size=123` (PSO en iyi) | **0.7299** | **0.5761** |
 
-PSO hyperparameter tuning improved Macro F1 by **+6.25 percentage points**, with notable gains on minority/high-risk classes such as `df` (F1: `0.19 → 0.48`), `bkl` (F1: `0.43 → 0.52`), and `mel` (Recall: `0.42 → 0.55`).
+PSO ile hiperparametre optimizasyonu **Macro F1 skorunu +6.25 puan** artırmış; özellikle `df` (F1: `0.19 → 0.48`), `bkl` (F1: `0.43 → 0.52`) ve `mel` (Recall: `0.42 → 0.55`) sınıflarında belirgin iyileşme sağlamıştır.
 
-## Project Structure
+## Proje Yapısı
 
 ```text
 .
-├── CNN_PSO_Skin_Cancer_Classification.ipynb   # Main cleaned & reproducible notebook
-├── HAM10000_metadata.csv                      # Lesion & patient metadata
-├── hmnist_28_28_RGB.csv.zip                   # 28x28x3 RGB pixel dataset
-├── bakalimnolcak/                             # Sample images for inference testing
-├── requirements.txt                           # Python dependencies
+├── CNN_PSO_Skin_Cancer_Classification.ipynb   # Ana temizlenmiş ve çalıştırılmış notebook
+├── HAM10000_metadata.csv                      # Lezyon ve hasta metadata dosyası
+├── hmnist_28_28_RGB.csv.zip                   # 28x28x3 RGB piksel veri seti
+├── bakalimnolcak/                             # Tahmin (inference) testi için örnek görseller
+├── requirements.txt                           # Python bağımlılıkları
 ├── .gitignore
 └── README.md
 ```
 
-## Setup & Usage
+## Kurulum ve Çalıştırma
 
-1. **Clone the repository and create a virtual environment:**
+1. **Repoyu klonlayın ve sanal ortam oluşturun:**
    ```bash
    python -m venv .venv
    # Windows:
@@ -59,12 +59,12 @@ PSO hyperparameter tuning improved Macro F1 by **+6.25 percentage points**, with
    source .venv/bin/activate
    ```
 
-2. **Install dependencies:**
+2. **Bağımlılıkları yükleyin:**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the notebook:**
-   Open `CNN_PSO_Skin_Cancer_Classification.ipynb` in Jupyter / VS Code and run all cells sequentially.
+3. **Notebook'u çalıştırın:**
+   `CNN_PSO_Skin_Cancer_Classification.ipynb` dosyasını Jupyter, VS Code veya Google Colab üzerinde açıp tüm hücreleri sırayla çalıştırın.
 
-> **Note:** If you prefer not to commit large dataset archives to GitHub, add `*.csv.zip` to `.gitignore` and download the dataset from [Kaggle — Skin Cancer MNIST: HAM10000](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000).
+> **Not:** Büyük veri seti arşivini GitHub'a göndermek istemezseniz `.gitignore` içine `*.csv.zip` satırını ekleyip veri setini [Kaggle — Skin Cancer MNIST: HAM10000](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000) adresinden indirebilirsiniz.

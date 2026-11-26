@@ -1,0 +1,22 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Trained model weights
+*.h5
+*.keras
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Original legacy notebook (kept locally, excluded from GitHub repo)
+CNN&PSO_Codes.ipynb
+
+# Optional: uncomment if you do not want to push the dataset archive
+# *.csv.zip
